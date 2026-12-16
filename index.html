@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo Financeiro · Controle de Gastos</title>
+<meta name="description" content="Ferramenta gratuita: descubra todo mês quanto sobrou para investir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Montserrat:wght@500;600&display=swap">
+<style>
+:root{--bg:#08121E;--surface:#0E1C2D;--soft:#152539;--line:#23364D;--ink:#E8E9E3;--muted:#9AA4B3;--accent:#C9C4A3;--accent-ink:#0C1E34;--gold-soft:#AEAA8B;--band:#0C1E34;--pos:#5CC98C;--neg:#F07B70;
+--f-body:"DM Sans",system-ui,sans-serif;--f-head:Manrope,system-ui,sans-serif;--f-brand:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.band{background:var(--band);border-bottom:1px solid var(--line)}
+.band .wrap{max-width:560px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:12px}
+.nm{font-family:var(--f-brand);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.sb{font-family:var(--f-brand);font-weight:500;font-size:11.5px;letter-spacing:.1em;color:var(--gold-soft)}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+.kicker{font-family:var(--f-brand);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+h1{font-family:var(--f-head);font-weight:800;font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}
+.lead{color:var(--muted);font-size:15.5px}
+.points{display:grid;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.points li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.points svg{flex:none;margin-top:3px;color:var(--pos)}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--pos);border-radius:14px;padding:22px 20px}
+.f{margin-bottom:18px}
+label.t{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:12px 14px;outline:none;transition:border-color .15s}
+input:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);transition:all .15s;user-select:none}
+.chips input:checked+label{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-bottom:12px;cursor:pointer}
+.ck input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.err{color:var(--neg);font-size:13px;margin-top:6px;display:none}
+.f.bad .err{display:block}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel]{border-color:var(--neg)}
+button.go{width:100%;margin-top:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;font:inherit;font-family:var(--f-head);font-weight:800;font-size:16px;padding:14px;cursor:pointer;transition:filter .15s}
+button.go:hover{filter:brightness(1.07)}
+button.go:disabled{opacity:.6;cursor:wait}
+.msg{color:var(--neg);font-size:14px;margin-top:12px;display:none}
+.done{display:none;text-align:center;padding:12px 4px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:rgba(92,201,140,.14);color:var(--pos);display:grid;place-items:center;margin:0 auto 14px}
+.done h2{font-family:var(--f-head);font-weight:800;font-size:22px;margin-bottom:8px}
+.done p{color:var(--muted);margin-bottom:10px}
+.done b{color:var(--ink)}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:11px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+.wa:hover{border-color:var(--accent)}
+.foot{max-width:560px;margin:0 auto;padding:0 20px 32px;color:var(--muted);font-size:12.5px;display:flex;gap:8px;align-items:center}
+.foot svg{flex:none}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <svg width="42" height="42" viewBox="0 0 200 200" role="img" aria-label="Rumo Financeiro" style="color:#F2F1EC">
+    <text x="98" y="132" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="94" letter-spacing="-4" fill="currentColor">RF</text>
+    <polyline points="26,168 84,116 112,134 168,70" fill="none" stroke="#0C1E34" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="26,168 84,116 112,134 166,72" fill="none" stroke="#AEAA8B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M178 58 L150 64 L172 86 Z" fill="#AEAA8B"/>
+  </svg>
+  <div><div class="nm">Rumo Financeiro</div><div class="sb">Controle de Gastos</div></div>
+</div></header>
+
+<main>
+  <div id="intro">
+    <div class="kicker">Ferramenta gratuita</div>
+    <h1>Descubra todo mês quanto sobrou para investir</h1>
+    <p class="lead">Você manda a fatura do cartão para o Claude e recebe seus gastos organizados por categoria, com o resultado do mês.</p>
+    <ul class="points">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lê a fatura do cartão e separa cada gasto por categoria</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mostra se sobrou ou faltou dinheiro no mês</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Para casais, calcula quanto cada um transfere para a casa</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <form id="fm" novalidate>
+      <div class="f" data-k="nome"><label class="t" for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" maxlength="80"><div class="err">Informe seu nome.</div></div>
+      <div class="f" data-k="whatsapp"><label class="t" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(64) 99999-9999" maxlength="20"><div class="err">Informe o número com DDD.</div></div>
+      <div class="f" data-k="email"><label class="t" for="email">E-mail</label><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120"><div class="err">Confira o e-mail. É para ele que enviamos a ferramenta.</div></div>
+      <div class="f" data-k="patrimonio"><span class="t" style="display:block;font-weight:600;font-size:14px;margin-bottom:8px">Quanto você tem investido hoje?</span>
+        <div class="chips">
+          <input type="radio" name="patrimonio" id="p0" value="Ainda não invisto"><label for="p0">Ainda não invisto</label>
+          <input type="radio" name="patrimonio" id="p1" value="Até R$ 50 mil"><label for="p1">Até R$ 50 mil</label>
+          <input type="radio" name="patrimonio" id="p2" value="De R$ 50 mil a R$ 300 mil"><label for="p2">R$ 50 mil a 300 mil</label>
+          <input type="radio" name="patrimonio" id="p3" value="De R$ 300 mil a R$ 1 milhão"><label for="p3">R$ 300 mil a 1 milhão</label>
+          <input type="radio" name="patrimonio" id="p4" value="Acima de R$ 1 milhão"><label for="p4">Acima de R$ 1 milhão</label>
+          <input type="radio" name="patrimonio" id="p5" value="Prefiro não dizer"><label for="p5">Prefiro não dizer</label>
+        </div><div class="err">Escolha uma opção.</div></div>
+      <div class="f" data-k="outros"><span class="t" style="display:block;font-weight:600;font-size:14px;margin-bottom:8px">Além dos investimentos, tem imóveis, empresa ou outros bens?</span>
+        <div class="chips">
+          <input type="radio" name="outros" id="o1" value="Sim"><label for="o1">Sim</label>
+          <input type="radio" name="outros" id="o0" value="Não"><label for="o0">Não</label>
+        </div><div class="err">Escolha uma opção.</div></div>
+      <div class="f" data-k="lgpd"><label class="ck"><input type="checkbox" id="lgpd"><span>Autorizo Rodrigo Faria a usar meu nome, WhatsApp, e-mail e estas respostas para me enviar a ferramenta e entrar em contato sobre finanças e investimentos. Posso pedir a exclusão dos meus dados a qualquer momento pelo WhatsApp (64) 99281-9933.</span></label><div class="err">Precisamos da sua autorização para enviar a ferramenta.</div></div>
+      <div class="f" data-k="termo"><label class="ck"><input type="checkbox" id="termo"><span>Li e concordo: a ferramenta é para uso pessoal e intransferível. Não pode ser revendida nem redistribuída sem autorização do autor.</span></label><div class="err">É preciso concordar com o termo de uso.</div></div>
+      <button class="go" id="go" type="submit">Quero receber a ferramenta</button>
+      <div class="msg" id="msg"></div>
+    </form>
+    <div class="done" id="done">
+      <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="dt">Pronto!</h2>
+      <p id="dp"></p>
+      <p>A instalação leva uns 5 minutos e precisa ser feita <b>no computador</b>. Comece pelo guia que veio no e-mail.</p>
+      <a class="wa" href="https://wa.me/5564992819933" target="_blank" rel="noopener">Dúvidas? Fale comigo no WhatsApp</a>
+    </div>
+  </div>
+</main>
+<div class="foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Seus dados financeiros ficam na sua conta do Claude. Criado por Rodrigo Faria · Instagram @rodrigocaf</span></div>
+
+<script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyH7ooUJJ7P0F7Go_KgzKeZoXX9Tierm3q2K6-Wu3CuRsQZ2o8dwmwY4hFwGeUBjcmYVQ/exec';
+var ORIGEM = (new URLSearchParams(location.search).get('origem') || '').slice(0, 80);
+var $ = function (id) { return document.getElementById(id); };
+function val(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
+function dados() {
+  return { nome: $('nome').value.trim(), whatsapp: $('whatsapp').value.trim(), email: $('email').value.trim(),
+    patrimonio: val('patrimonio'), outros: val('outros'), lgpd: $('lgpd').checked, termo: $('termo').checked, origem: ORIGEM };
+}
+function valida(d) {
+  var bad = {
+    nome: !d.nome, whatsapp: d.whatsapp.replace(/\D/g, '').length < 10, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
+    patrimonio: !d.patrimonio, outros: !d.outros, lgpd: !d.lgpd, termo: !d.termo };
+  var first = null;
+  document.querySelectorAll('.f').forEach(function (f) { var k = f.dataset.k; f.classList.toggle('bad', !!bad[k]); if (bad[k] && !first) first = f; });
+  if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = first.querySelector('input'); if (i) i.focus({ preventScroll: true }); }
+  return !first;
+}
+document.querySelectorAll('.f input').forEach(function (i) { i.addEventListener('input', function () { i.closest('.f').classList.remove('bad'); }); i.addEventListener('change', function () { i.closest('.f').classList.remove('bad'); }); });
+$('fm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = dados(); $('msg').style.display = 'none';
+  if (!valida(d)) return;
+  $('go').disabled = true; $('go').textContent = 'Enviando...';
+  function ok(r) {
+      var primeiro = d.nome.split(/\s+/)[0];
+      $('dt').textContent = 'Pronto, ' + primeiro + '!';
+      $('dp').textContent = r && r.enviado
+        ? 'Enviamos a ferramenta, o guia de instalação e um exemplo do relatório para ' + d.email + '. Se não aparecer em alguns minutos, olhe a caixa de spam.'
+        : 'Recebemos seu cadastro. A ferramenta vai para ' + d.email + ' em até 24 horas.';
+      $('fm').style.display = 'none'; $('intro').style.display = 'none'; $('done').style.display = 'block';
+      window.scrollTo(0, 0);
+  }
+  function falha() {
+      $('go').disabled = false; $('go').textContent = 'Quero receber a ferramenta';
+      $('msg').textContent = 'Não deu para enviar agora. Confira os campos e tente de novo. Se continuar, me chame no WhatsApp (64) 99281-9933.';
+      $('msg').style.display = 'block';
+  }
+  fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(d), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+    .then(function (res) { return res.json(); })
+    .then(function (r) { if (r && r.ok) ok(r); else falha(); })
+    .catch(falha);
+});
+</script>
+</body>
+</html>
