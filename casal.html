@@ -84,9 +84,9 @@ input:focus{outline:none;border-color:var(--ac)}
     <div class="f" data-k="email"><label class="t" for="email">E-mail para receber a ferramenta</label><input type="email" id="email" autocomplete="email" maxlength="120"><div class="err">Confira o e-mail.</div></div>
     <fieldset class="f" data-k="patrimonio"><legend>Quanto vocês têm investido hoje?</legend><div class="chips" id="pat"></div><div class="err">Escolha uma opção.</div></fieldset>
     <fieldset class="f" data-k="outros"><legend>Têm imóveis, empresa ou outros bens?</legend><div class="chips" id="out"></div><div class="err">Escolha uma opção.</div></fieldset>
-    <div class="f" data-k="lgpd"><label class="ck"><input type="checkbox" id="lgpd"><span>Autorizo Rodrigo Faria a usar meu nome, WhatsApp, e-mail e as respostas do questionário para me enviar a ferramenta e entrar em contato sobre finanças e investimentos. Posso pedir a exclusão dos meus dados a qualquer momento pelo WhatsApp (64) 99281-9933.</span></label><div class="err">Preciso da sua autorização para enviar a ferramenta.</div></div>
     <div class="f" data-k="termo"><label class="ck"><input type="checkbox" id="termo"><span>Li e concordo: a ferramenta é para uso pessoal e intransferível. Não pode ser revendida nem redistribuída sem autorização do autor.</span></label><div class="err">É preciso concordar com o termo de uso.</div></div>
-    <button class="btn" id="go" type="submit" style="margin-top:26px">Quero receber a ferramenta</button>
+    <p style="margin-top:22px;font-size:14px;color:var(--mu)">Ao tocar no botão, você autoriza Rodrigo Faria a usar seu nome, WhatsApp, e-mail e as respostas do questionário para enviar a ferramenta e entrar em contato sobre finanças e investimentos. Você pode pedir a exclusão dos dados a qualquer momento pelo WhatsApp (64) 99281-9933.</p>
+    <button class="btn" id="go" type="submit" style="margin-top:16px">Quero receber a ferramenta</button>
     <div id="msg" role="alert"></div>
   </form>
   <button class="bk" type="button" data-ir="4">Voltar às perguntas</button>
@@ -148,7 +148,7 @@ document.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){
 $('volta').onclick=function(){ir(atual-1)};
 function val(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
 function origem(){return (FONTE+' | '+R.map(function(r,k){return Q[k][1][r][1]}).join(' | ')).slice(0,80)}
-function dados(){return{nome:$('nome').value.trim(),whatsapp:$('whatsapp').value.trim(),email:$('email').value.trim(),patrimonio:val('patrimonio'),outros:val('outros'),lgpd:$('lgpd').checked,termo:$('termo').checked,origem:origem()}}
+function dados(){return{nome:$('nome').value.trim(),whatsapp:$('whatsapp').value.trim(),email:$('email').value.trim(),patrimonio:val('patrimonio'),outros:val('outros'),lgpd:true,termo:$('termo').checked,origem:origem()}}
 function valida(d){var bad={nome:!d.nome,whatsapp:d.whatsapp.replace(/\D/g,'').length<10,email:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),patrimonio:!d.patrimonio,outros:!d.outros,lgpd:!d.lgpd,termo:!d.termo},f1=null;
  document.querySelectorAll('.f').forEach(function(f){var b=bad[f.dataset.k];f.classList.toggle('bad',!!b);if(b&&!f1)f1=f});
  if(f1){f1.scrollIntoView({block:'center'});f1.querySelector('input').focus({preventScroll:true})}return !f1}
